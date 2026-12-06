@@ -122,4 +122,4 @@ Full walkthrough (incl. the MCP registry and its pitfalls): `docs/PUBLISHING.md`
 2. `npm publish` (runs typecheck + tests + build via `prepublishOnly` / `prepare`).
 3. `git commit`, `git tag -a vX.Y.Z -m vX.Y.Z`, `git push origin main --follow-tags`.
 4. GitHub Release: `gh release create vX.Y.Z --title vX.Y.Z --generate-notes --verify-tag`.
-5. MCP registry: `mcp-publisher logout && mcp-publisher login github --token "$(gh auth token)" && mcp-publisher publish`.
+5. MCP registry: `mcp-publisher logout && mcp-publisher login github && mcp-publisher publish` with `MCP_GITHUB_TOKEN` set to a classic PAT (`ghp_…`, only `read:org`) of an A1-x-Tech Owner; `gh auth token` and the device flow no longer work (see `docs/PUBLISHING.md`).
